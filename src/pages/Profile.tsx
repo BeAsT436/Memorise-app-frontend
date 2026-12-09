@@ -15,6 +15,7 @@ import { selectUserState, updateUser } from "@/redux/userSlice";
 // import { uploadImg } from "@/utils/uploadImg";
 import { MemoryForm } from "@/components/MemoryForm";
 import { baseAvatar } from "@/consts/baseAvatar";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export const Profile: FC = () => {
   const { user } = useSelector(selectUserState);
@@ -70,7 +71,10 @@ export const Profile: FC = () => {
         <div className="flex items-center space-x-4">
           <div>
             {isEditing ? (
-              <Button onClick={handleSave} className="w-8 h-8 md:w-16 md:h-16 rounded-full">
+              <Button
+                onClick={handleSave}
+                className="w-8 h-8 md:w-16 md:h-16 rounded-full"
+              >
                 <CheckIcon />
               </Button>
             ) : (
@@ -128,9 +132,12 @@ export const Profile: FC = () => {
             </div>
           )}
         </div>
-        <Button variant={"destructive"} onClick={handleLogout}>
-          <ArrowLeftEndOnRectangleIcon className="!size-6" />
-        </Button>
+        <div className="flex gap-8">
+          <LanguageSwitcher />
+          <Button variant={"destructive"} onClick={handleLogout}>
+            <ArrowLeftEndOnRectangleIcon className="!size-6" />
+          </Button>
+        </div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
         {myMemories.map((memory) => (

@@ -15,59 +15,68 @@ import { Users } from "./pages/Users";
 import { UserProfile } from "./pages/UserProfile";
 import { ToastContainer } from "react-toastify";
 import { MemoryDetail } from "./pages/MemoryDetail";
+import "./i18.ts";
+import { LangLayout } from "./layouts/LangLayout.tsx";
 
 const router = createBrowserRouter([
+
   {
-    path: "/",
-    element: (
-      <Public>
-        <Landing />
-      </Public>
-    ),
-  },
-  {
-    path: "/login",
-    element: (
-      <Public>
-        <Login />
-      </Public>
-    ),
-  },
-  {
-    path: "/register",
-    element: (
-      <Public>
-        <Register />
-      </Public>
-    ),
-  },
-  {
-    path: "/",
-    element: (
-      <Private>
-        <MainLayout />
-      </Private>
-    ),
+    path: ":lang",
+    element: <LangLayout/>,
     children: [
       {
-        path: "profile",
-        element: <Profile />,
+        index: true,
+        element: (
+          <Public>
+            <Landing />
+          </Public>
+        ),
       },
       {
-        path: "home",
-        element: <Home />,
+        path: "login",
+        element: (
+          <Public>
+            <Login />
+          </Public>
+        ),
       },
       {
-        path: "users",
-        element: <Users />,
+        path: "register",
+        element: (
+          <Public>
+            <Register />
+          </Public>
+        ),
       },
       {
-        path: "users/:id",
-        element: <UserProfile />,
-      },
-      {
-        path: "memory/:id",
-        element:<MemoryDetail/>
+        
+        element: (
+          <Private>
+            <MainLayout />
+          </Private>
+        ),
+        children: [
+          {
+            path: "profile",
+            element: <Profile />,
+          },
+          {
+            path: "home",
+            element: <Home />,
+          },
+          {
+            path: "users",
+            element: <Users />,
+          },
+          {
+            path: "users/:id",
+            element: <UserProfile />,
+          },
+          {
+            path: "memory/:id",
+            element: <MemoryDetail />,
+          },
+        ],
       },
     ],
   },

@@ -23,6 +23,7 @@ export const MainLayout = () => {
 
   return (
     <div className="flex flex-col min-h-screen">
+      {/* todo move to separate component */}
       <header className="bg-blue-600 text-white p-4 flex justify-between items-center">
 
         <div className="flex items-center gap-4">

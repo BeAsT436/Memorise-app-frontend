@@ -1,0 +1,9 @@
+{
+  "language": {
+    "label": "Language"
+  },
+  "card": {
+    "owner": "Owner:",
+    "created": "Created"
+  }
+}
